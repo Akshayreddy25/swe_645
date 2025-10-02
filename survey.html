@@ -1,0 +1,172 @@
+<!-- 
+  Author: Akshay Reddy
+  G number: G01546961
+  File: survey.html
+  Purpose: Student Survey. Collects required student information and validates input before submission.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Survey Form</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <style>
+    .required::after { content: " *"; color: #b00020; }
+    .note { font-size: 0.9em; color: #b00020; text-align: left; margin-top: 16px; }
+    fieldset { border: none; margin: 0; padding: 0; }   /* remove the box */
+    legend { margin-bottom: 4px; }
+  </style>
+
+  <script>
+    function validateSurvey() {
+      // Validate campus likes (at least one)
+      const likes = document.querySelectorAll('input[name="likes"]');
+      if (likes.length > 0) {   // only validate if the checkboxes exist
+        if (document.querySelectorAll('input[name="likes"]:checked').length === 0) {
+          alert("Please select at least one option for what you liked most about the campus.");
+          return false;
+        }
+      }
+      
+      // Validate raffle numbers
+      const raffleInput = document.getElementById("raffle").value.trim();
+      if (!raffleInput) {
+        alert("Raffle numbers are required!");
+        return false;
+      }
+
+      // Step 1: Split and clean
+      const parts = raffleInput
+        .split(",")
+        .map(s => s.trim())
+        .filter(s => s !== ""); // remove blanks
+
+      // Step 2: Validate that each part is a pure integer string
+      if (!parts.every(p => /^\d+$/.test(p))) {
+        alert("Raffle numbers must be whole numbers only (no letters or symbols).");
+        return false;
+      }
+
+      // Step 3: Convert to integers
+      const nums = parts.map(s => parseInt(s, 10));
+
+      // Step 4: At least 10 numbers
+      if (nums.length < 10) {
+        alert("Please enter at least 10 numbers for the raffle.");
+        return false;
+      }
+
+      // Step 5: Range 1–100
+      if (nums.some(n => n < 1 || n > 100)) {
+        alert("All raffle numbers must be between 1 and 100.");
+        return false;
+      }
+    }
+  </script>
+</head>
+<body class="w3-light-grey">
+
+  <div class="w3-container w3-center w3-padding-32" style="background-color: rgb(102, 91, 147);">
+    <h1 style="color:white">Student Survey Form</h1>
+  </div>
+
+  <div class="w3-content w3-card w3-white w3-padding-32" style="max-width:800px">
+    <form onsubmit="return validateSurvey()" action="thankyou.html" method="post" class="w3-container">
+      <label for="fname" class="required">First Name:</label>
+      <input id="fname" class="w3-input w3-border" type="text" name="fname" required>
+
+      <label for="lname" class="required">Last Name:</label>
+      <input id="lname" class="w3-input w3-border" type="text" name="lname" required>
+
+      <label for="address" class="required">Street Address:</label>
+      <input id="address" class="w3-input w3-border" type="text" name="address" required>
+
+      <label for="city" class="required">City:</label>
+      <input id="city" class="w3-input w3-border" type="text" name="city" required>
+
+      <label for="state" class="required">State:</label>
+      <input id="state" class="w3-input w3-border" type="text" name="state" required>
+
+      <label for="zip" class="required">Zip:</label>
+      <input id="zip" class="w3-input w3-border" type="text" name="zip" required pattern="^\d{5}$" maxlength="5" inputmode="numeric"title="Enter exactly 5 digits (e.g., 12345)">
+
+      
+      <label for="phone" class="required">Telephone:</label>
+      <input 
+      id="phone" 
+      class="w3-input w3-border" 
+      type="tel" 
+      name="phone" 
+      required 
+      placeholder="Enter your 10-digit phone number"
+      pattern="^\d{10}$" 
+      maxlength="10" 
+      inputmode="numeric"
+      title="Enter exactly 10 digits (e.g., 1234567890)">
+
+
+      <label for="email" class="required">Email:</label>
+      <input id="email" class="w3-input w3-border" type="email" name="email" required>
+
+      <label for="date" class="required">Date of Survey:</label>
+      <input id="date" class="w3-input w3-border" type="date" name="surveydate" required>
+
+      <hr>
+
+      <fieldset class="w3-section">
+        <legend class="required"><b>What did you like most about the campus?</b></legend>
+        <input type="checkbox" name="likes" value="students"> Students<br>
+        <input type="checkbox" name="likes" value="location"> Location<br>
+        <input type="checkbox" name="likes" value="campus"> Campus<br>
+        <input type="checkbox" name="likes" value="atmosphere"> Atmosphere<br>
+        <input type="checkbox" name="likes" value="dorms"> Dorm Rooms<br>
+        <input type="checkbox" name="likes" value="sports"> Sports<br>
+      </fieldset>
+
+      <hr>
+
+      <fieldset class="w3-section">
+        <legend class="required"><b>How did you become interested in the university?</b></legend>
+        <input type="radio" name="interest" value="friends" required> Friends<br>
+        <input type="radio" name="interest" value="television"> Television<br>
+        <input type="radio" name="interest" value="internet"> Internet<br>
+        <input type="radio" name="interest" value="other"> Other<br>
+      </fieldset>
+
+      <hr>
+
+      <label for="recommend" class="required">How likely are you to recommend this school?</label>
+      <select id="recommend" class="w3-select w3-border" name="recommend" required>
+        <option value="" disabled selected>Select an option</option>
+        <option value="Very Likely">Very Likely</option>
+        <option value="Likely">Likely</option>
+        <option value="Unlikely">Unlikely</option>
+      </select>
+
+      <hr>
+
+      <label for="raffle" class="required">Raffle (Enter at least 10 numbers 1–100, separated by commas):</label>
+      <input id="raffle" class="w3-input w3-border" type="text" name="raffle" required>
+
+      <hr>
+
+      <label for="comments">Additional Comments:</label>
+      <textarea id="comments" class="w3-input w3-border" name="comments" rows="4" placeholder="(Optional)"></textarea>
+
+      <hr>
+
+      <p class="note">Fields marked * are required.</p>
+
+      <button type="submit" class="w3-button w3-round" style="background-color: rgb(102, 91, 147); color:white">Submit</button>
+      <button type="reset" class="w3-button w3-red w3-round">Cancel</button>
+    </form>
+  </div>
+
+  <footer class="w3-container w3-center w3-padding-16" style="background-color: rgb(102, 91, 147);">
+    <p style="color:white">Thank you for your feedback!</p>
+  </footer>
+
+</body>
+</html>

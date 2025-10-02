@@ -1,0 +1,90 @@
+
+<!-- 
+  Author: Akshay Reddy
+  G number: G01546961
+  File: error.html
+  Purpose: Optional error page to display a message if the homepage or survey page is unavailable.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Error - Page Not Found</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgb(69, 56, 128), rgb(102, 91, 147), #f8f9fa);
+    }
+    .error-container {
+      text-align: center;
+      padding: 40px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      max-width: 520px;
+      width: 90%;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    .error-header {
+      font-size: 64px;
+      font-weight: bold;
+      color: #f44336; /* Red for error */
+      margin-bottom: 10px;
+    }
+    .error-message {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #333;
+    }
+    .error-button {
+      background-color: rgb(102, 91, 147);
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .error-button:hover {
+      background-color: rgb(69, 56, 128);
+    }
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 14px;
+      color: #eee;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="error-container">
+    <div class="error-header">⚠️ 404</div>
+    <div class="error-message">
+      Oops! The page you are looking for could not be found.<br>
+      Please return to the homepage and try again.
+    </div>
+    <a href="index.html" class="error-button">Go to Homepage</a>
+  </div>
+
+  <footer>
+    © 2025 Student Survey | Error Page
+  </footer>
+
+</body>
+</html>
